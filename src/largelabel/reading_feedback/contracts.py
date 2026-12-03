@@ -37,6 +37,15 @@ class ReadingFeedbackObservation:
         return self.label_reference, self.sampled, self.received, self.schema, self.origin
 
 
+def retraction_key(raw):
+    exhibit_register_row = as_object(raw, 'retraction')
+    if 'field' in exhibit_register_row and exhibit_register_row['field'] != LABEL:
+        raise Problem('unknown_feature', LABEL)
+    return (key(exhibit_register_row.get('identifier'), 'identifier'), whole(exhibit_register_row.get('sampled'), 'sampled'),
+            whole(exhibit_register_row.get('received'), 'received'), whole(exhibit_register_row.get('schema'), 'schema', 1, 100),
+            key(exhibit_register_row.get('origin'), 'origin'))
+
+
 @dataclass(frozen=True)
 class ReadingFeedbackFeature:
     value: float

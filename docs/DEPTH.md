@@ -28,5 +28,9 @@
 | TRAP-50 | 两个通道原始分数尺度不同 | 原始分值较大的路线盖过其他候选 | 按名次融合并用固定输入对账 | `src/largelabel/label_passages/matching.py` | `tests/test_label_passages.py::TestRecall::test_reciprocal_rank_resists_raw_score_scale` |
 | TRAP-53 | 无关的长查询和当前请求混跑 | 跨请求状态影响当前分数 | 每个查询用自己的词集合与上下文 | `src/largelabel/label_passages/service.py` | `tests/test_label_passages.py::TestRecall::test_prior_query_does_not_change_scores_for_current_request` |
 | TRAP-54 | 更新词典、目录或权限后继续使用旧回执 | 新版本仍返回旧候选或旧证据 | 为索引键和回执绑定上游版本 | `src/largelabel/label_wayfinding/audit.py` | `tests/test_label_wayfinding.py::TestReceipt::test_stale_receipt_rejected_even_on_repeat` |
+| TRAP-61 | 高完成率展签只收到一次误点 | 单次点击抬高偏好改变排位 | 正向反馈达到 `measurement_tolerance` 样本才计入 | `src/largelabel/format_placement/selection.py` | `tests/test_adjudication.py::TestFeedbackAdjudication::test_single_accidental_tap_does_not_count_as_completion` |
+| TRAP-62 | 灯光刚变时无法辨读反馈先于终端读数 | 旧读数盖过现场反馈继续推荐 | 新鲜负反馈按 `half_life` 衰减加权，达标即否决 | `src/largelabel/format_placement/selection.py` | `tests/test_adjudication.py::TestFeedbackAdjudication::test_fresh_unreadable_overrides_high_reading` |
+| TRAP-63 | 登记终端撤回读数 | 被撤读数继续支撑现行推荐 | `retractions` 移除读数并更替观测世代，旧回执 `edition_changed` | `src/largelabel/reading_feedback/history.py` | `tests/test_adjudication.py::TestReceiptAdjudication::test_retracted_reading_ends_dependent_current_recommendation` |
+| TRAP-64 | 监测批次与撤回批次重试 | 重复生效或误伤已签发回执 | 同内容同生效时刻不重复签发世代 | `src/largelabel/reading_feedback/history.py` `src/largelabel/storage.py` | `tests/test_adjudication.py::TestReceiptAdjudication::test_retried_monitoring_batch_keeps_issued_receipt_current` |
 
 版本、金额和数量均以响应中的来源数据复核。单候选倒排分数与解析式对账，放大一路分数后名次融合结果须保持稳定。

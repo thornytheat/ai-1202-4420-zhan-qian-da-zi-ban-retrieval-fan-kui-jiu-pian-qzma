@@ -7,7 +7,7 @@ class ReadingFeedbackObservations:
 
     def append(self, exhibit_register_transaction, label_card_form):
         latest = exhibit_register_transaction.edition('observations')
-        exhibit_register_rows, label_card_rejects = reconcile(latest.value or (), label_card_form.get('rows'))
+        exhibit_register_rows, label_card_rejects = reconcile(latest.value or (), label_card_form.get('rows'), label_card_form.get('retractions'))
         actual = exhibit_register_transaction.append('observations', label_card_form.get('expected_generation'), label_card_form.get('effective_at'), exhibit_register_rows)
         return {'edition': actual.marker, 'stored': len(exhibit_register_rows), 'rejected': label_card_rejects}
 

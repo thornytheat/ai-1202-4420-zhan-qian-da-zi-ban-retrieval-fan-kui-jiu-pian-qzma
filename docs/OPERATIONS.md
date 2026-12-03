@@ -7,3 +7,5 @@
 3. 使用新的请求编号重试被版本变化拦下的回读。若需要恢复目录内容，先通过 `versions` 取当前世代，再用 `load restore` 提交恢复请求。
 
 `sample_data/working_register.json` 是值班开始时的登记。`sample_data/operational_changes.json` 给出来源重发、冲突条目、过期时段及迟到的观测。运行目录 `state/` 存放 SQLite 持久化数据。启用多进程查询时只共享数据库卷，避免运行中复制 WAL 文件。
+
+登记终端撤回读数时，用 `load observations` 提交含 `retractions` 的文档，元素为 `identifier, sampled, received, schema, origin`。未命中现存读数的撤回在 `rejected` 中标记 `retraction_unmatched`；同批重试只生效一次，不会重复签发世代。撤回生效后，靠该读数签发的回执回读得到 `edition_changed`，用新请求编号重新查询即可看到兜底依据。回执 `details.adjudication` 交代每个候选的读数来源、反馈样本与缺测原因，`excluded_by_feedback` 列出被新鲜"无法辨读"反馈否决的展签。

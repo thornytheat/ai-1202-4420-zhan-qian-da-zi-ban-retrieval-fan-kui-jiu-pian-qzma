@@ -2,17 +2,18 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 
 from ..storage import Problem, many
-from .contracts import CURRENT, LEGACY, ReadingFeedbackFeature, ReadingFeedbackObservation
+from .contracts import CURRENT, LEGACY, ReadingFeedbackFeature, ReadingFeedbackObservation, retraction_key
 
 
-def reconcile(existing, supplied):
+def reconcile(existing, supplied, retractions=()):
     from ..storage import fingerprint
 
     applied = {ReadingFeedbackObservation(**exhibit_register_row).unique_key: exhibit_register_row for exhibit_register_row in existing}
     fingerprints = defaultdict(dict)
     payloads = {}
     problems = []
-    for line_no, source in enumerate(many(supplied, 'rows'), 1):
+    rows = many([] if supplied is None else supplied, 'rows')
+    for line_no, source in enumerate(rows, 1):
         try:
             readership_datum = ReadingFeedbackObservation.read(source)
         except Problem as error:
@@ -31,6 +32,16 @@ def reconcile(existing, supplied):
             applied[placard_ref] = payloads[(placard_ref, next(iter(hashes)))]
         else:
             problems.extend({'row':line_no,'reason':'conflicting_observation'} for line_no in lines)
+    for line_no, source in enumerate(many([] if retractions is None else retractions, 'retractions'), len(rows) + 1):
+        try:
+            identity = retraction_key(source)
+        except Problem as error:
+            problems.append({'row':line_no,'reason':error.code})
+            continue
+        if identity not in applied:
+            problems.append({'row':line_no,'reason':'retraction_unmatched'})
+        else:
+            del applied[identity]
     return [applied[identity] for identity in sorted(applied)], sorted(problems, key=lambda issue: issue['row'])
 
 
@@ -61,7 +72,9 @@ def select(exhibit_register_history, at, readership_baseline, settings):
 
 
 def live_feature(usable, at, settings):
-    exhibit_register_row, amount = max(usable, key=lambda pair: (pair[0].sampled, pair[0].schema, pair[0].received, pair[0].origin))
+    preferred = settings.get('preferred_observer')
+    exhibit_register_row, amount = max(usable, key=lambda pair: (pair[0].sampled, pair[0].origin == preferred,
+                                                                 pair[0].schema, pair[0].received, pair[0].origin))
     return ReadingFeedbackFeature(amount, 'live' if exhibit_register_row.schema == 2 else 'converted', at - exhibit_register_row.sampled, None,
                    ((exhibit_register_row.origin, exhibit_register_row.sampled),))
 
@@ -76,12 +89,12 @@ def partition_observations(exhibit_register_version, requested):
     return placard_candidates
 
 
-def selection_counts(readership_signals):
+def selection_counts(readership_signals, high_mark=95):
     active = {key: readership_feature for key, readership_feature in readership_signals.items() if readership_feature.reason is None}
     unavailable = [key for key in sorted(readership_signals) if key not in active]
     report = {'format_review_pending': unavailable}
     report['reading_completion_pct'] = {placard_ref: item.value for placard_ref, item in sorted(active.items())}
-    trace = {item_id:reading.value for item_id,reading in active.items() if reading.value>=95}
+    trace = {item_id:reading.value for item_id,reading in active.items() if reading.value>=high_mark}
     report['high_legibility_readback'] = trace
     backlog = {item_id:reading.reason for item_id,reading in readership_signals.items() if reading.reason}
     report['awaiting_editor_review'] = backlog

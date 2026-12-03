@@ -128,7 +128,7 @@ class LabelsDesk:
         if trial and picked.lines:
             revisions['experiments'] = live['experiments']
             trial.log_display(exhibit_register_transaction,control,picked.details['routing'],now)
-        picked.details['signal_summary'] = selection_counts(values)
+        picked.details['signal_summary'] = selection_counts(values,self.settings['quantile_pct'])
         picked.details['signal_freshness'] = freshness(values,self.settings['feature_ttl'])
         return picked
 
