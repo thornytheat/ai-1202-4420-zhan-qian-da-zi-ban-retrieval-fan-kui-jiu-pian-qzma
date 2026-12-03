@@ -1,0 +1,185 @@
+{
+  "catalog": {
+    "draft": "morning-register",
+    "expected_generation": 0,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "labels-north",
+        "title": "大字展签过厅版",
+        "detail": "过厅版展签列出藏品号、年代和题名。",
+        "source": "登记点1",
+        "district": "北区",
+        "category": "媒介类型甲",
+        "partner": "compatible-primer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "capacity": 5,
+        "font_pt": 18.0,
+        "fallback": 72,
+        "quality": 0.92,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "labels-central",
+        "title": "大字展签入口版",
+        "detail": "入口版为移动支架看板，附同件展品的唯一目录号。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "媒介类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 2051193660,
+        "capacity": 7,
+        "font_pt": 20.0,
+        "fallback": 72,
+        "quality": 0.83,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "labels-west",
+        "title": "大字展签短版",
+        "detail": "短版保留馆藏号和简明说明。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "媒介类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "font_pt": 22.0,
+        "fallback": 72,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "labels-training",
+        "title": "大字展签未校样",
+        "detail": "字体样张等待无障碍编辑复核。",
+        "source": "登记点4",
+        "district": "东区",
+        "category": "媒介类型丙",
+        "partner": "specialty-layer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000036,
+        "closes": 2051193780,
+        "capacity": 2,
+        "font_pt": 18.0,
+        "fallback": 72,
+        "quality": 0.42,
+        "flags": [
+          "unproofed"
+        ]
+      }
+    ]
+  },
+  "publication": {
+    "draft": "morning-register",
+    "effective_at": 1780000000
+  },
+  "lexicon": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "entries": [
+      {
+        "source": "放大展牌",
+        "target": "大字展签",
+        "priority": 20
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rules": []
+  },
+  "observations": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rows": [
+      {
+        "identifier": "labels-north",
+        "field": "read_rate",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "pct",
+        "value": 89.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-central",
+        "field": "read_rate",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 1,
+        "unit": "ratio",
+        "value": 0.86,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-west",
+        "field": "read_rate",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "pct",
+        "value": 91.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-training",
+        "field": "read_rate",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "pct",
+        "value": 98.0,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "first-look",
+    "subject": "sample-reader",
+    "text": "放大展牌",
+    "at": 1780000400,
+    "amount": 1,
+    "font_pt": 18.0,
+    "limit": 4
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "catalog": {
+    "draft": "late-feed",
+    "expected_generation": 1,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "labels-new",
+        "title": "大字展签新走廊版",
+        "detail": "新走廊版使用更大字号，拆分跨行说明。",
+        "source": "登记点5",
+        "district": "南区",
+        "category": "媒介类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000048,
+        "closes": 2051193840,
+        "capacity": 8,
+        "font_pt": 21.0,
+        "fallback": 72,
+        "quality": 0.95,
+        "flags": []
+      },
+      {
+        "identifier": "labels-training",
+        "operation": "withdraw",
+        "sequence": 2
+      },
+      {
+        "operation": "upsert",
+        "sequence": 0,
+        "identifier": "labels-west",
+        "title": "大字展签短版",
+        "detail": "短版保留馆藏号和简明说明。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "媒介类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "font_pt": 22.0,
+        "fallback": 72,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "labels-west",
+        "title": "大字展签短版",
+        "detail": "短版保留馆藏号和简明说明。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "媒介类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 8,
+        "font_pt": 22.0,
+        "fallback": 72,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "labels-west",
+        "title": "大字展签短版",
+        "detail": "短版保留馆藏号和简明说明。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "媒介类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 9,
+        "font_pt": 22.0,
+        "fallback": 72,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "labels-empty",
+        "title": "大字展签入口版",
+        "detail": "入口版为移动支架看板，附同件展品的唯一目录号。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "媒介类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "大字展签",
+          "展厅导览"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 1780000000,
+        "capacity": 7,
+        "font_pt": 20.0,
+        "fallback": 72,
+        "quality": 0.83,
+        "flags": []
+      }
+    ]
+  },
+  "publication": {
+    "draft": "late-feed",
+    "effective_at": 1780000600
+  },
+  "lexicon": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "entries": [
+      {
+        "source": "放大展牌",
+        "target": "",
+        "priority": 40
+      },
+      {
+        "source": "放大展牌",
+        "target": "大字展签",
+        "priority": 23
+      },
+      {
+        "source": "展厅导览",
+        "target": "大字展签",
+        "priority": 12
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rules": [
+      {
+        "kind": "suspend",
+        "selector": "identifier",
+        "subject": "labels-north",
+        "opens": 1780000600,
+        "closes": 2051193600,
+        "reason": "wayfinding_label_recalled"
+      }
+    ]
+  },
+  "observations": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rows": [
+      {
+        "identifier": "labels-new",
+        "field": "read_rate",
+        "sampled": 1780000590,
+        "received": 1780000615,
+        "schema": 2,
+        "unit": "pct",
+        "value": 87,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-central",
+        "field": "read_rate",
+        "sampled": 1780000598,
+        "received": 1780000623,
+        "schema": 4,
+        "unit": "ratio",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-west",
+        "field": "read_rate",
+        "sampled": 1780000900,
+        "received": 1780000925,
+        "schema": 2,
+        "unit": "pct",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-west",
+        "field": "read_rate",
+        "sampled": 1780000612,
+        "received": 1780000608,
+        "schema": 2,
+        "unit": "pct",
+        "value": 20,
+        "origin": "registered"
+      },
+      {
+        "identifier": "labels-west",
+        "field": "unmapped_metric",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "pct",
+        "value": 1,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "after-feed",
+    "subject": "sample-reader",
+    "text": "放大展牌",
+    "at": 1780000680,
+    "amount": 1,
+    "font_pt": 18.0,
+    "limit": 4
+  }
+}
